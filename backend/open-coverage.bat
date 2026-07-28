@@ -1,0 +1,3 @@
+@echo off
+echo Opening Coverage Report...
+start FisioTrackWeb.Test\TestResults\CoverageReport\index.html

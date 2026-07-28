@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat Code Coverage">
+        <Configuration>
+          <!-- Excluir archivos específicos del cálculo de cobertura -->
+          <ExcludeByFile>
+            <!-- Migraciones de base de datos (generadas automáticamente) -->
+            **/Migrations/**/*.cs,
+
+            <!-- Modelos de solo datos sin lógica -->
+            **/Entities/*.cs,
+
+            <!-- DTOs (solo son datos, no lógica de negocio) - excluir del coverage -->
+            **/DTOs/**/*.cs,
+
+            <!-- Configuración de la aplicación -->
+            **/Program.cs,
+            **/DependencyInjection.cs,
+
+            <!-- Perfiles de AutoMapper (configuración, no lógica) -->
+            **/MappingProfile.cs,
+
+            <!-- Extensiones auxiliares -->
+            **/Extensiones/*.cs
+          </ExcludeByFile>
+
+          <!-- Excluir por atributo -->
+          <ExcludeByAttribute>
+            ExcludeFromCodeCoverage,
+            GeneratedCodeAttribute,
+            CompilerGeneratedAttribute
+          </ExcludeByAttribute>
+
+          <!-- SOLO incluir el proyecto Application (UseCases) -->
+          <Include>
+            [FisioTrackWeb.Application]*
+          </Include>
+
+          <!-- Excluir proyectos que no queremos medir -->
+          <Exclude>
+            [FisioTrackWeb.Infrastructure]*,
+            [FisioTrackWeb.Api]*,
+            [FisioTrackWeb.Domain]*,
+            [FisioTrackWeb.Test]*
+          </Exclude>
+
+          <!-- Habilitar branch coverage -->
+          <EnableBranchCoverage>true</EnableBranchCoverage>
+          
+          <!-- Formato de salida -->
+          <Format>cobertura,opencover</Format>
+          <SingleHit>false</SingleHit>
+          <UseSourceLink>true</UseSourceLink>
+          <IncludeTestAssembly>false</IncludeTestAssembly>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

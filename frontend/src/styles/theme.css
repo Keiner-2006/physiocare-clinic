@@ -1,0 +1,21 @@
+/* Global design theme extracted from Agent Skills branding */
+:root {
+  /* Brand core palette from skillBrandGuidelinesCommunity.md */
+  --brand-dark: #141413;
+  --brand-light: #faf9f5;
+  --brand-mid: #b0aea5;
+  --brand-lightgray: #e8e6dc;
+  --accent-orange: #d97757;
+  --accent-blue: #6a9bcc;
+  --accent-green: #788c5d;
+
+  /* Convenience aliases */
+  --bg: var(--brand-light);
+  --text: var(--brand-dark);
+  --card: #ffffff;
+}
+
+/* Layout primitives to be reused by pages */
+.brand { color: var(--brand-dark); }
+.btn { background: var(--accent-orange); color: #fff; border: 0; padding: 10px 14px; border-radius: 6px; }
+.card { background: var(--card); border: 1px solid #eee; border-radius: 8px; }

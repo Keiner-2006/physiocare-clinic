@@ -1,0 +1,27 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Tt]emp/
+[Tt]mp/
+TestResults/
+*.exe
+*.dll
+*.pdb
+*.cache
+
+# Visual Studio Code
+.vscode/
+
+# Otros
+*.db
+*.sqlite
+*.mdf
+*.ldf

@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    
+    <!-- Coverage settings - Only measure Application UseCases (business logic) -->
+    <CollectCoverage>true</CollectCoverage>
+    <CoverletOutput>$(MSBuildProjectDirectory)/TestResults/coverage</CoverletOutput>
+    <CoverletOutputFormat>cobertura,opencover</CoverletOutputFormat>
+    
+    <!-- Enable branch coverage -->
+    <CoverletEnableBranchCoverage>true</CoverletEnableBranchCoverage>
+
+    <!-- EXCLUDE: Only include Application and Api projects for coverage -->
+    <Exclude>[FisioTrackWeb.Infrastructure]*</Exclude>
+    <Exclude>[FisioTrackWeb.Domain]*</Exclude>
+    <Exclude>[FisioTrackWeb.Test]*</Exclude>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="8.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="coverlet.msbuild" Version="8.0.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.3.0" />
+    <PackageReference Include="Moq" Version="4.20.72" />
+    <PackageReference Include="FluentAssertions" Version="6.12.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FisioTrackWeb.Api\FisioTrackWeb.Api.csproj" />
+    <ProjectReference Include="..\FisioTrackWeb.Application\FisioTrackWeb.Application.csproj" />
+    <ProjectReference Include="..\FisioTrackWeb.Domain\FisioTrackWeb.Domain.csproj" />
+    <!-- Infrastructure excluded from tests - use mocks instead -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+    <!-- Generate HTML Coverage Report automatically after tests -->
+  <Target Name="GenerateHtmlReport" AfterTargets="VSTest">
+    <PropertyGroup>
+      <ReportDir>$(MSBuildProjectDirectory)/TestResults/CoverageReport</ReportDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(ReportDir)" />
+    <!-- Generate HTML report: ONLY UseCases and Controllers (no DTOs, Mappings, Services, Infrastructure, Domain, Program.cs) -->
+    <Exec Command="dotnet reportgenerator -reports:&quot;$(MSBuildProjectDirectory)/TestResults/coverage.opencover.xml&quot; -targetdir:&quot;$(ReportDir)&quot; -reporttypes:Html -assemblyfilters:-*.Infrastructure;-*.Domain -classfilters:-*.DTOs*;-*.Mappings*;-*.DependencyInjection*;-*.Services.*;-*.Ports.*;-*.*Program*" IgnoreExitCode="true" />
+  </Target>
+
+</Project>

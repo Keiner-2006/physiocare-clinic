@@ -1,0 +1,36 @@
+# Ignore these files from code coverage
+# Only test Application UseCases and API Controllers (business logic)
+
+# Test files and fixtures
+**/TestResults/**
+**/*Tests.cs
+**/*Fixture.cs
+**/*Mock*.cs
+
+# Program and startup files
+**/Program.cs
+**/WeatherForecast.cs
+
+# DTOs (Data Transfer Objects) - they don't have logic to test
+**/DTOs/**/*.cs
+**/*Dto.cs
+**/*WriteDto*.cs
+
+# Domain entities (they're simple models - tested via integration tests)
+**/Domain/Entities/*.cs
+**/Domain/Common/*.cs
+
+# Infrastructure (repositories, services, external dependencies)
+**/Infrastructure/**/*.cs
+
+# Migrations (auto-generated)
+**/Migrations/**/*.cs
+
+# Application configuration (no business logic)
+**/DependencyInjection.cs
+**/MappingProfile.cs
+**/Mappings/*.cs
+
+# Domain value objects and enums
+**/Domain/ValueObjects/**/*.cs
+**/*Enum.cs

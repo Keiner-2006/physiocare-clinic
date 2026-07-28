@@ -1,0 +1,7 @@
+.ft-landing-layout { display: flex; min-height: calc(100vh - 64px); }
+.ft-landing-sidenav { width: 260px; padding: 16px; border-right: 1px solid var(--border); background: #fff; }
+.fp-sidenav-header { font-weight: 700; margin-bottom: 12px; }
+.fp-sidenav-list { list-style: none; padding: 0; margin: 0; }
+.fp-sidenav-item { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.fp-sidenav-logout { margin: 16px; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
+.ft-landing-main { padding: 24px; }

@@ -1,0 +1,33 @@
+﻿# Backend - .NET
+backend/.vs/
+backend/*.user
+backend/*.suo
+backend/*.userosscache
+backend/*.sln.docstates
+backend/[Bb]in/
+backend/[Oo]bj/
+backend/[Ll]og/
+backend/[Tt]emp/
+backend/[Tt]mp/
+backend/TestResults/
+backend/*.exe
+backend/*.dll
+backend/*.pdb
+backend/*.cache
+backend/*.db
+backend/*.sqlite
+backend/*.mdf
+backend/*.ldf
+
+# Frontend - Node
+frontend/node_modules
+frontend/dist
+frontend/dist-ssr
+frontend/*.local
+frontend/coverage/
+
+# Editor
+.vscode/
+!.vscode/extensions.json
+.idea
+*.sw?

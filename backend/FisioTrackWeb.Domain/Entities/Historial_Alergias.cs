@@ -1,0 +1,15 @@
+namespace FisioTrackWeb.Domain.Entities
+{
+    public class Historial_Alergias
+    {
+        public int Id { get; set; }
+
+        public int HistorialEstaticoPacienteId { get; set; }
+        public Historial_Estatico_Paciente? Historial_Estatico_Paciente { get; set; }
+
+        public int AlergiaId { get; set; }
+        public Alergia? Alergia { get; set; }
+
+        public string Observaciones { get; set; }
+    }
+}

@@ -1,0 +1,6 @@
+@FisioTrackWeb_HostAddress = http://localhost:5189
+
+GET {{FisioTrackWeb_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
