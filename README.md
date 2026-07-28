@@ -158,68 +158,51 @@ El frontend usa una arquitectura modular basada en componentes con:
 ---
 
 ## Estructura del Proyecto
+## Backend
 
-`
-physiocare-clinic/
-+-- backend/
-|   +-- FisioTrackWeb.sln
-|   +-- Dockerfile
-|   +-- FisioTrackWeb.Api/              Punto de entrada de la API
-|   |   +-- Controllers/                20 controladores REST
-|   |   +-- Program.cs                  Configuracion y middleware
-|   |   +-- appsettings.json            Configuracion multi-entorno
-|   +-- FisioTrackWeb.Application/      Capa de aplicacion
-|   |   +-- UseCases/                   Casos de uso por modulo
-|   |   +-- DTOs/                       Objetos de transferencia
-|   |   +-- Services/                   Servicios de aplicacion
-|   |   +-- Mappings/                   Perfiles de AutoMapper
-|   +-- FisioTrackWeb.Domain/           Capa de dominio
-|   |   +-- Entities/                   Entidades del negocio
-|   |   +-- Enums/                      Enumeraciones
-|   |   +-- Common/                     Clases base (AuditableEntity)
-|   |   +-- Ports/                      Interfaces de repositorios
-|   +-- FisioTrackWeb.Infrastructure/   Capa de infraestructura
-|   |   +-- Data/                       DbContext y configuraciones EF
-|   |   +-- Repositories/               Implementaciones de repositorios
-|   |   +-- Services/                   JWT, Email, Cloudinary, SignalR
-|   |   +-- Migrations/                 Migraciones de base de datos
-|   |   +-- Hubs/                       SignalR hubs
-|   +-- FisioTrackWeb.Test/             Pruebas unitarias (xUnit)
-|       +-- UnitTests/
-|       |   +-- Controllers/            Tests de controladores
-|       |   +-- UseCases/               Tests de casos de uso
-|       |   +-- Services/               Tests de servicios
-|       |   +-- DTOs/                   Tests de DTOs
-|       +-- Fixtures/                   Fixtures para tests
-|
-+-- frontend/
-    +-- src/
-    |   +-- components/                 Componentes reutilizables
-    |   |   +-- ui/                     Sistema de diseno (Badge, Spinner)
-    |   |   +-- paciente/               Componentes del modulo paciente
-    |   |   +-- pagos/                  Componentes de pagos
-    |   +-- pages/                      Paginas de la aplicacion
-    |   |   +-- auth/                   Login
-    |   |   +-- dashboard/              Dashboard ejecutivo
-    |   |   +-- pacientes/              CRUD pacientes
-    |   |   +-- citas/                  Gestion de citas
-    |   |   +-- agenda/                 Calendario
-    |   |   +-- planes/                 Planes de tratamiento
-    |   |   +-- pagos/                  Modulo de pagos
-    |   |   +-- paciente/               Portal del paciente
-    |   |   +-- administracion/         Configuracion del sistema
-    |   +-- services/                   Capa de servicios API
-    |   +-- hooks/                      Custom hooks
-    |   +-- context/                    Contextos de React
-    |   +-- lib/                        Utilidades (roles, signalr)
-    |   +-- layouts/                    Layouts de la aplicacion
-    +-- package.json
-    +-- vite.config.js
-    +-- tailwind.config.js
-    +-- eslint.config.js
-`
+- **FisioTrackWeb.Api**
+  - Controllers
+  - Program.cs
+  - appsettings.json
 
----
+- **FisioTrackWeb.Application**
+  - DTOs
+  - Services
+  - UseCases
+  - Mappings
+
+- **FisioTrackWeb.Domain**
+  - Entities
+  - Enums
+  - Ports
+  - Common
+
+- **FisioTrackWeb.Infrastructure**
+  - Data
+  - Repositories
+  - Services
+  - Migrations
+  - Hubs
+
+- **FisioTrackWeb.Test**
+  - UnitTests
+  - Fixtures
+
+## Frontend
+
+- **src**
+  - components
+  - pages
+  - services
+  - hooks
+  - context
+  - layouts
+  - lib
+
+- package.json
+- vite.config.js
+- tailwind.config.js
+- eslint.config.js
 
 ## Autenticacion y Roles
 
